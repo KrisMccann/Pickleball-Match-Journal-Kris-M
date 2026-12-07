@@ -1,11 +1,27 @@
 import { useState } from "react";
 
 
-function MatchForm() {
+function MatchForm({addMatch}) {
     const [opponentName, setOpponentName] = useState("");
     const [yourScore, setYourScore] = useState("");
     const [opponentScore, setOpponentScore] = useState("");
     const [matchResult, setMatchResult] = useState("");
+
+
+    function handleSubmit(e){
+        e.preventDefault();
+        const newMatch = {
+            opponentName: opponentName,
+            yourScore: yourScore,
+            opponentScore: opponentScore,
+            matchResult: matchResult,
+        
+            };
+
+            addMatch(newMatch);
+            
+        }
+
     
     
     return(
@@ -13,7 +29,8 @@ function MatchForm() {
 
             <h2>Add a Match</h2>
 
-            <form> 
+            <form onSubmit={handleSubmit}>
+
                 <label>
                     Opponents Name
                     <input 
@@ -44,6 +61,7 @@ function MatchForm() {
                         value={matchResult}
                         onChange={(e) => setMatchResult(e.target.value)}
                         >
+                        <option value="">Select Result</option>
                         <option>Win</option>
                         <option>Loss</option>
                     </select>

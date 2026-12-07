@@ -1,11 +1,23 @@
 import MatchForm from "./components/MatchForm.jsx";
+import { useState } from "react";
+
+
 
 function App() {
+const [matches, setMatches] = useState([]);
+
+function addMatch(newMatch){
+  setMatches([...matches, newMatch]);
+
+}
+
+
   return (
     <>
    
     <h1>Pickleball Match Journal</h1>
-    <MatchForm  />
+    <MatchForm addMatch={addMatch} />
+    <p>Total Matches:{matches.length}</p>
 
 
     </>
