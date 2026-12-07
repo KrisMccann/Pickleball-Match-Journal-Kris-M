@@ -1,10 +1,11 @@
 import MatchForm from "./components/MatchForm.jsx";
 import { useState } from "react";
+import mockMatches from "./data/mockMatches.js";
 
 
 
 function App() {
-const [matches, setMatches] = useState([]);
+const [matches, setMatches] = useState(mockMatches);
 
 function addMatch(newMatch){
   setMatches([...matches, newMatch]);

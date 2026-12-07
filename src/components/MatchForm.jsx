@@ -29,6 +29,7 @@ function MatchForm({addMatch}) {
 
             setError("");
             const newMatch = {
+            id: crypto.randomUUID(),
             opponentName: opponentName,
             yourScore: yourScore,
             opponentScore: opponentScore,
