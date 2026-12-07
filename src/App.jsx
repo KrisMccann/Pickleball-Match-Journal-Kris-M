@@ -12,6 +12,9 @@ function addMatch(newMatch){
   setMatches([...matches, newMatch]);
 
 }
+function deleteMatch(id) {
+    setMatches(matches.filter((match) => match.id !== id));
+}
 
 
   return (
@@ -20,7 +23,7 @@ function addMatch(newMatch){
     <h1>Pickleball Match Journal</h1>
     <MatchForm addMatch={addMatch} />
     <p>Total Matches:{matches.length}</p>
-    <MatchHistory matches={matches} />
+    <MatchHistory matches={matches} deleteMatch={deleteMatch} />
 
 
     </>
