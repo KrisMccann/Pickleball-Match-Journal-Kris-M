@@ -1,6 +1,7 @@
 import MatchForm from "./components/MatchForm.jsx";
 import { useState } from "react";
 import mockMatches from "./data/mockMatches.js";
+import MatchHistory from "./components/MatchHistory.jsx";
 
 
 
@@ -19,6 +20,7 @@ function addMatch(newMatch){
     <h1>Pickleball Match Journal</h1>
     <MatchForm addMatch={addMatch} />
     <p>Total Matches:{matches.length}</p>
+    <MatchHistory matches={matches} />
 
 
     </>
