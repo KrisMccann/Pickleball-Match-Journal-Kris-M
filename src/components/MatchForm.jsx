@@ -19,6 +19,10 @@ function MatchForm({addMatch}) {
             };
 
             addMatch(newMatch);
+            setOpponentName("");
+            setYourScore("");
+            setOpponentScore("");
+            setMatchResult("");
             
         }
 
