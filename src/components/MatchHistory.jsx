@@ -5,9 +5,13 @@ function MatchHistory({ matches }) {
         <section>
             <h2>Match History</h2>
 
-            {matches.map((match) => (
-                <MatchCard key={match.id} match={match} />
-            ))}
+            {matches.length === 0 ? (
+                <p>No matches recorded yet.</p>
+            ) : (
+                matches.map((match) => (
+                    <MatchCard key={match.id} match={match} />
+                ))
+            )}
         </section>
     );
 }
