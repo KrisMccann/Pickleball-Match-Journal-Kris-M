@@ -6,11 +6,29 @@ function MatchForm({addMatch}) {
     const [yourScore, setYourScore] = useState("");
     const [opponentScore, setOpponentScore] = useState("");
     const [matchResult, setMatchResult] = useState("");
+    const [error, setError] = useState("");
 
 
     function handleSubmit(e){
         e.preventDefault();
-        const newMatch = {
+        if (
+
+            opponentName.trim() === "" ||
+            yourScore === "" ||
+            opponentScore === "" ||
+            matchResult === ""
+        ) {
+            setError("Please complete all fields.");
+            return;
+        }
+
+            if (Number(yourScore) < 0 || Number(opponentScore) < 0) {
+            setError("Scores cannot be negative.");
+            return;
+        }
+
+            setError("");
+            const newMatch = {
             opponentName: opponentName,
             yourScore: yourScore,
             opponentScore: opponentScore,
@@ -32,6 +50,8 @@ function MatchForm({addMatch}) {
         <>
 
             <h2>Add a Match</h2>
+
+            {error && <p>{error}</p>}
 
             <form onSubmit={handleSubmit}>
 
