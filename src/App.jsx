@@ -6,68 +6,68 @@ import MatchFilter from "./components/MatchFilter.jsx";
 import MatchStats from "./components/MatchStats.jsx";
 
 function App() {
-    const [matches, setMatches] = useState(mockMatches);
-    const [editingMatch, setEditingMatch] = useState(null);
-    const [filter, setFilter] = useState("All");
+  const [matches, setMatches] = useState(mockMatches);
+  const [editingMatch, setEditingMatch] = useState(null);
+  const [filter, setFilter] = useState("All");
 
-    function addMatch(newMatch) {
-        setMatches([...matches, newMatch]);
+  function addMatch(newMatch) {
+    setMatches([...matches, newMatch]);
+  }
+
+  function deleteMatch(id) {
+    setMatches(matches.filter((match) => match.id !== id));
+  }
+
+  function editMatch(match) {
+    setEditingMatch(match);
+  }
+
+  function updateMatch(updatedMatch) {
+    setMatches(matches.map((match) =>
+      match.id === updatedMatch.id ? updatedMatch : match
+    ));
+
+    setEditingMatch(null);
+  }
+
+  function cancelEdit() {
+    setEditingMatch(null);
+  }
+
+  const filteredMatches = matches.filter((match) => {
+    if (filter === "All") {
+      return true;
     }
 
-    function deleteMatch(id) {
-        setMatches(matches.filter((match) => match.id !== id));
-    }
+    return match.matchResult === filter;
+  });
 
-    function editMatch(match) {
-        setEditingMatch(match);
-    }
+  return (
+    <>
+      <h1>Pickleball Match Journal</h1>
 
-    function updateMatch(updatedMatch) {
-        setMatches(matches.map((match) =>
-            match.id === updatedMatch.id ? updatedMatch : match
-        ));
+      <MatchForm
+        key={editingMatch ? editingMatch.id : "new"}
+        addMatch={addMatch}
+        editingMatch={editingMatch}
+        updateMatch={updateMatch}
+        cancelEdit={cancelEdit}
+      />
 
-        setEditingMatch(null);
-    }
+      <MatchStats matches={matches} />
 
-    function cancelEdit() {
-        setEditingMatch(null);
-    }
+      <MatchFilter
+        filter={filter}
+        setFilter={setFilter}
+      />
 
-    const filteredMatches = matches.filter((match) => {
-        if (filter === "All") {
-            return true;
-        }
-
-        return match.matchResult === filter;
-    });
-
-    return (
-        <>
-            <h1>Pickleball Match Journal</h1>
-
-            <MatchForm
-                key={editingMatch ? editingMatch.id : "new"}
-                addMatch={addMatch}
-                editingMatch={editingMatch}
-                updateMatch={updateMatch}
-                cancelEdit={cancelEdit}
-            />
-
-            <MatchStats matches={matches} />
-
-            <MatchFilter
-                filter={filter}
-                setFilter={setFilter}
-            />
-
-            <MatchHistory
-                matches={filteredMatches}
-                deleteMatch={deleteMatch}
-                editMatch={editMatch}
-            />
-        </>
-    );
+      <MatchHistory
+        matches={filteredMatches}
+        deleteMatch={deleteMatch}
+        editMatch={editMatch}
+      />
+    </>
+  );
 }
 
 export default App;

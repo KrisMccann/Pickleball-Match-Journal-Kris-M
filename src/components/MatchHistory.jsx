@@ -10,10 +10,10 @@ function MatchHistory({ matches, deleteMatch, editMatch }) {
             ) : (
                 matches.map((match) => (
                     <MatchCard
-                    key={match.id}
-                    match={match}
-                    deleteMatch={deleteMatch}
-                    editMatch={editMatch}
+                        key={match.id}
+                        match={match}
+                        deleteMatch={deleteMatch}
+                        editMatch={editMatch}
                     />
                 ))
             )}

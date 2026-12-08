@@ -14,23 +14,23 @@ function MatchCard({ match, deleteMatch, editMatch }) {
             {showConfirm ? (
                 <div>
                     <p>Are you sure you want to delete this match?</p>
-                
+
                     <button onClick={() => deleteMatch(match.id)}>
-                    Yes
+                        Yes
                     </button>
-               
+
                     <button onClick={() => setShowConfirm(false)}>
-                    Cancel
+                        Cancel
                     </button>
-               
+
                 </div>
             ) : (
                 <button onClick={() => setShowConfirm(true)}>
                     Delete
                 </button>
             )}
-           
-            </div>
+
+        </div>
     );
 }
 
