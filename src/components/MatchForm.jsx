@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./MatchForm.css";
 
 
 function MatchForm({ addMatch, editingMatch, updateMatch, cancelEdit }) {
@@ -73,7 +74,7 @@ function MatchForm({ addMatch, editingMatch, updateMatch, cancelEdit }) {
         const newMatch = {
 
             // Update an existing match or add a new match
-            
+
             id: editingMatch ? editingMatch.id : crypto.randomUUID(),
             opponentName: opponentName,
             yourScore: Number(yourScore),
@@ -97,13 +98,12 @@ function MatchForm({ addMatch, editingMatch, updateMatch, cancelEdit }) {
     }
 
 
-
     return (
-        <>
+        <section className="match-form">
 
             <h2>{editingMatch ? "Edit Match" : "Add a Match"}</h2>
 
-            {error && <p>{error}</p>}
+            {error && <p className="form-error">{error}</p>}
 
             <form onSubmit={handleSubmit}>
 
@@ -156,7 +156,7 @@ function MatchForm({ addMatch, editingMatch, updateMatch, cancelEdit }) {
 
             </form>
 
-        </>
+        </section>
     )
 
 }
