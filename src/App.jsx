@@ -16,6 +16,10 @@ function App() {
 
   function deleteMatch(id) {
     setMatches(matches.filter((match) => match.id !== id));
+
+    if (editingMatch && editingMatch.id === id) {
+      setEditingMatch(null);
+    }
   }
 
   function editMatch(match) {
