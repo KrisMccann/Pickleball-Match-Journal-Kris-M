@@ -40,6 +40,29 @@ function MatchForm({ addMatch, editingMatch, updateMatch, cancelEdit }) {
             return;
         }
 
+        if (!Number.isInteger(Number(yourScore)) ||
+    !Number.isInteger(Number(opponentScore))) {
+    setError("Scores must be whole numbers.");
+    return;
+}
+
+if (Number(yourScore) === Number(opponentScore)) {
+    setError("A completed match cannot end in a tie.");
+    return;
+}
+
+if (matchResult === "Win" &&
+    Number(yourScore) < Number(opponentScore)) {
+    setError("Your score must be higher for a win.");
+    return;
+}
+
+if (matchResult === "Loss" &&
+    Number(yourScore) > Number(opponentScore)) {
+    setError("Your score must be lower for a loss.");
+    return;
+}
+
             setError("");
             const newMatch = {
                 id: editingMatch ? editingMatch.id : crypto.randomUUID(),
