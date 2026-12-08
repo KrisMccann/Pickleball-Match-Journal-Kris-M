@@ -1,6 +1,10 @@
 import { useState } from "react";
 
 function MatchCard({ match, deleteMatch, editMatch }) {
+
+    // Control the visibility of the delete confirmation
+
+    
     const [showConfirm, setShowConfirm] = useState(false);
     return (
         <div>

@@ -5,14 +5,22 @@ import MatchHistory from "./components/MatchHistory.jsx";
 import MatchFilter from "./components/MatchFilter.jsx";
 import MatchStats from "./components/MatchStats.jsx";
 
+
+// Manage match data, editing, and filtering state
+
 function App() {
   const [matches, setMatches] = useState(mockMatches);
   const [editingMatch, setEditingMatch] = useState(null);
   const [filter, setFilter] = useState("All");
 
+
+  // Add a new match to the journal
+
   function addMatch(newMatch) {
     setMatches([...matches, newMatch]);
   }
+
+  // Remove a match and reset editing state if needed
 
   function deleteMatch(id) {
     setMatches(matches.filter((match) => match.id !== id));
@@ -22,9 +30,13 @@ function App() {
     }
   }
 
+  // Load the selected match into the form
+
   function editMatch(match) {
     setEditingMatch(match);
   }
+
+  	// Update an existing match and exit editing mode
 
   function updateMatch(updatedMatch) {
     setMatches(matches.map((match) =>
@@ -34,9 +46,13 @@ function App() {
     setEditingMatch(null);
   }
 
+  // Cancel editing and reset the form
+
   function cancelEdit() {
     setEditingMatch(null);
   }
+
+  // Filter match history based on the selected result
 
   const filteredMatches = matches.filter((match) => {
     if (filter === "All") {

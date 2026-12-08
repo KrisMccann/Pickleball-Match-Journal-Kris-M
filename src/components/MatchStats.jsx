@@ -1,6 +1,9 @@
 import StatCard from "./StatCard.jsx";
 
 function MatchStats({ matches }) {
+
+    // Calculate overall statistics from recorded matches
+    
     const totalMatches = matches.length;
 
     const totalWins = matches.filter(

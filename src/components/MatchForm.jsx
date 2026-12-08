@@ -22,6 +22,9 @@ function MatchForm({ addMatch, editingMatch, updateMatch, cancelEdit }) {
     const [error, setError] = useState("");
 
 
+    // Validate form inputs before saving a match
+
+
     function handleSubmit(e) {
         e.preventDefault();
         if (
@@ -64,7 +67,13 @@ function MatchForm({ addMatch, editingMatch, updateMatch, cancelEdit }) {
         }
 
         setError("");
+
+        // Create a match object using the form values
+
         const newMatch = {
+
+            // Update an existing match or add a new match
+            
             id: editingMatch ? editingMatch.id : crypto.randomUUID(),
             opponentName: opponentName,
             yourScore: Number(yourScore),
