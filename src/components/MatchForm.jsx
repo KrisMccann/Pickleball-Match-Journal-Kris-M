@@ -1,11 +1,24 @@
 import { useState } from "react";
 
 
-function MatchForm({addMatch}) {
-    const [opponentName, setOpponentName] = useState("");
-    const [yourScore, setYourScore] = useState("");
-    const [opponentScore, setOpponentScore] = useState("");
-    const [matchResult, setMatchResult] = useState("");
+function MatchForm({ addMatch, editingMatch, updateMatch, cancelEdit }) {
+    const [opponentName, setOpponentName] = useState(
+        editingMatch ? editingMatch.opponentName : ""
+    );
+
+    const [yourScore, setYourScore] = useState(
+        editingMatch ? editingMatch.yourScore : ""
+    );
+
+    const [opponentScore, setOpponentScore] = useState(
+        editingMatch ? editingMatch.opponentScore : ""
+    );
+
+    const [matchResult, setMatchResult] = useState(
+        editingMatch ? editingMatch.matchResult : ""
+    );
+
+
     const [error, setError] = useState("");
 
 
@@ -29,28 +42,28 @@ function MatchForm({addMatch}) {
 
             setError("");
             const newMatch = {
-            id: crypto.randomUUID(),
+            id: editingMatch ? editingMatch.id : crypto.randomUUID(),
             opponentName: opponentName,
-            yourScore: yourScore,
-            opponentScore: opponentScore,
-            matchResult: matchResult,
+            yourScore: Number(yourScore),
+            opponentScore: Number(opponentScore),
+            matchResult: matchResult
+        };
         
-            };
 
+            if (editingMatch) {
+                updateMatch(newMatch);
+         } else {
             addMatch(newMatch);
-            setOpponentName("");
-            setYourScore("");
-            setOpponentScore("");
-            setMatchResult("");
+        }
             
         }
 
     
     
-    return(
+        return(
         <>
 
-            <h2>Add a Match</h2>
+            <h2>{editingMatch ? "Edit Match" : "Add a Match"}</h2>
 
             {error && <p>{error}</p>}
 
@@ -91,7 +104,15 @@ function MatchForm({addMatch}) {
                         <option>Loss</option>
                     </select>
                 </label>
-                <button type="submit">Add a Match</button>
+               <button type="submit">
+                    {editingMatch ? "Save Changes" : "Add a Match"}
+                </button>
+
+                {editingMatch && (
+                     <button type="button" onClick={cancelEdit}>
+                    Cancel
+                </button>
+            )}
                 
 
 

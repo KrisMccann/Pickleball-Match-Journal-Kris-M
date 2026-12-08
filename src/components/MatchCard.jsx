@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function MatchCard({ match, deleteMatch }) {
+function MatchCard({ match, deleteMatch, editMatch }) {
     const [showConfirm, setShowConfirm] = useState(false);
     return (
         <div>
@@ -8,23 +8,26 @@ function MatchCard({ match, deleteMatch }) {
             <p>Your Score: {match.yourScore}</p>
             <p>Opponent Score: {match.opponentScore}</p>
             <p>Result: {match.matchResult}</p>
+            <button onClick={() => editMatch(match)}>
+                Edit
+            </button>
             {showConfirm ? (
                 <div>
-                <p>Are you sure you want to delete this match?</p>
+                    <p>Are you sure you want to delete this match?</p>
                 
-                <button onClick={() => deleteMatch(match.id)}>
-                Yes
-                </button>
+                    <button onClick={() => deleteMatch(match.id)}>
+                    Yes
+                    </button>
                
-                <button onClick={() => setShowConfirm(false)}>
-                Cancel
-                </button>
+                    <button onClick={() => setShowConfirm(false)}>
+                    Cancel
+                    </button>
                
-            </div>
-         ) : (
-             <button onClick={() => setShowConfirm(true)}>
-                Delete
-            </button>
+                </div>
+            ) : (
+                <button onClick={() => setShowConfirm(true)}>
+                    Delete
+                </button>
             )}
            
             </div>

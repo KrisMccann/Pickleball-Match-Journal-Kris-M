@@ -1,6 +1,6 @@
 import MatchCard from "./MatchCard.jsx";
 
-function MatchHistory({ matches, deleteMatch }) {
+function MatchHistory({ matches, deleteMatch, editMatch }) {
     return (
         <section>
             <h2>Match History</h2>
@@ -11,8 +11,9 @@ function MatchHistory({ matches, deleteMatch }) {
                 matches.map((match) => (
                     <MatchCard
                     key={match.id}
-                     match={match}
-                     deleteMatch={deleteMatch}
+                    match={match}
+                    deleteMatch={deleteMatch}
+                    editMatch={editMatch}
                     />
                 ))
             )}
