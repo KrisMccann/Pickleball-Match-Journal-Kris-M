@@ -42,19 +42,25 @@ function MatchForm({ addMatch, editingMatch, updateMatch, cancelEdit }) {
 
             setError("");
             const newMatch = {
-            id: editingMatch ? editingMatch.id : crypto.randomUUID(),
-            opponentName: opponentName,
-            yourScore: Number(yourScore),
-            opponentScore: Number(opponentScore),
-            matchResult: matchResult
-        };
+                id: editingMatch ? editingMatch.id : crypto.randomUUID(),
+                opponentName: opponentName,
+                yourScore: Number(yourScore),
+                opponentScore: Number(opponentScore),
+                matchResult: matchResult
+            };
         
 
             if (editingMatch) {
                 updateMatch(newMatch);
-         } else {
-            addMatch(newMatch);
-        }
+            } else {
+                addMatch(newMatch);
+            }
+
+
+            setOpponentName("");
+            setYourScore("");
+            setOpponentScore("");
+            setMatchResult("");
             
         }
 
