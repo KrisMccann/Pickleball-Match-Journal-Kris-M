@@ -3,6 +3,7 @@ import { useState } from "react";
 import mockMatches from "./data/mockMatches.js";
 import MatchHistory from "./components/MatchHistory.jsx";
 import MatchFilter from "./components/MatchFilter.jsx";
+import MatchStats from "./components/MatchStats.jsx";
 
 function App() {
     const [matches, setMatches] = useState(mockMatches);
@@ -53,7 +54,7 @@ function App() {
                 cancelEdit={cancelEdit}
             />
 
-            <p>Total Matches: {matches.length}</p>
+            <MatchStats matches={matches} />
 
             <MatchFilter
                 filter={filter}
