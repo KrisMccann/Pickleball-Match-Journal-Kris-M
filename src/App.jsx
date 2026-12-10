@@ -6,6 +6,7 @@ import MatchFilter from "./components/MatchFilter.jsx";
 import MatchStats from "./components/MatchStats.jsx";
 import "./App.css";
 import Header from "./components/Header.jsx";
+import Footer from "./components/Footer.jsx";
 
 
 // Manage match data, editing, and filtering state
@@ -89,6 +90,7 @@ function App() {
         deleteMatch={deleteMatch}
         editMatch={editMatch}
       />
+      <Footer />
     </main>
   );
 }
