@@ -1,12 +1,9 @@
-import MatchForm from "./components/MatchForm.jsx";
 import { useState } from "react";
 import mockMatches from "./data/mockMatches.js";
-import MatchHistory from "./components/MatchHistory.jsx";
-import MatchFilter from "./components/MatchFilter.jsx";
-import MatchStats from "./components/MatchStats.jsx";
 import "./App.css";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
+import Home from "./pages/Home.jsx";
 
 
 // Manage match data, editing, and filtering state
@@ -39,7 +36,7 @@ function App() {
     setEditingMatch(match);
   }
 
-  	// Update an existing match and exit editing mode
+  // Update an existing match and exit editing mode
 
   function updateMatch(updatedMatch) {
     setMatches(matches.map((match) =>
@@ -67,32 +64,23 @@ function App() {
 
   return (
     <main className="app-container">
-
       <Header />
 
-      <MatchForm
-        key={editingMatch ? editingMatch.id : "new"}
-        addMatch={addMatch}
+      <Home
+        matches={matches}
+        filteredMatches={filteredMatches}
         editingMatch={editingMatch}
+        addMatch={addMatch}
         updateMatch={updateMatch}
         cancelEdit={cancelEdit}
-      />
-
-      <MatchStats matches={matches} />
-
-      <MatchFilter
+        deleteMatch={deleteMatch}
+        editMatch={editMatch}
         filter={filter}
         setFilter={setFilter}
       />
 
-      <MatchHistory
-        matches={filteredMatches}
-        deleteMatch={deleteMatch}
-        editMatch={editMatch}
-      />
       <Footer />
     </main>
   );
 }
-
 export default App;
