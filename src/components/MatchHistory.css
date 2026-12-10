@@ -1,0 +1,105 @@
+/* Match history layout */
+.match-history ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 16px;
+}
+
+/* Individual match cards */
+.match-card {
+    background-color: white;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.match-card h3 {
+    color: #164e36;
+    margin-bottom: 12px;
+}
+
+.match-card p {
+    margin: 6px 0;
+}
+
+/* Match card buttons */
+.match-card button {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    margin-top: 12px;
+    margin-right: 8px;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+/* Edit button */
+.edit-button {
+    background-color: #164e36;
+    color: white;
+}
+
+.edit-button:hover {
+    background-color: #15803d;
+}
+
+/* Delete button */
+.delete-button {
+    background-color: #b91c1c;
+    color: white;
+}
+
+.delete-button:hover {
+    background-color: #991b1b;
+}
+
+/* Cancel button */
+.cancel-button {
+    background-color: #4b5563;
+    color: white;
+}
+
+.cancel-button:hover {
+    background-color: #374151;
+}
+
+
+/* Responsive match cards */
+@media (max-width: 600px) {
+    .match-card {
+        padding: 16px;
+        overflow-wrap: break-word;
+    }
+
+    .match-card button {
+        padding: 8px 12px;
+    }
+}
+
+
+
+/* Match card entrance animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.match-card {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Respect reduced motion accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+    .match-card {
+        animation: none;
+    }
+}

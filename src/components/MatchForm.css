@@ -1,0 +1,80 @@
+/* Match form container */
+.match-form {
+    background-color: white;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+/* Form layout */
+.match-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Form labels */
+.match-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: bold;
+}
+
+/* Form input fields */
+.match-form input,
+.match-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #9ca3af;
+    border-radius: 6px;
+    background-color: white;
+    color: #1f2937;
+}
+
+/* Form buttons */
+.match-form button {
+    background-color: #164e36;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.match-form button:hover {
+    background-color: #15803d;
+}
+
+/* Cancel editing button */
+.match-form button[type="button"] {
+    background-color: #4b5563;
+}
+
+.match-form button[type="button"]:hover {
+    background-color: #374151;
+}
+
+/* Validation error message */
+.form-error {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+
+
+
+/* Responsive form layout */
+@media (max-width: 600px) {
+    .match-form {
+        padding: 16px;
+    }
+
+    .match-form input,
+    .match-form select {
+        min-width: 0;
+        max-width: 100%;
+    }
+}

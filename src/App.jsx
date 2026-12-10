@@ -4,6 +4,7 @@ import mockMatches from "./data/mockMatches.js";
 import MatchHistory from "./components/MatchHistory.jsx";
 import MatchFilter from "./components/MatchFilter.jsx";
 import MatchStats from "./components/MatchStats.jsx";
+import "./App.css";
 
 
 // Manage match data, editing, and filtering state
@@ -63,7 +64,8 @@ function App() {
   });
 
   return (
-    <>
+    <main className="app-container">
+
       <h1>Pickleball Match Journal</h1>
 
       <MatchForm
@@ -86,7 +88,7 @@ function App() {
         deleteMatch={deleteMatch}
         editMatch={editMatch}
       />
-    </>
+    </main>
   );
 }
 
