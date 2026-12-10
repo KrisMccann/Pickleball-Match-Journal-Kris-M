@@ -4,6 +4,8 @@ import "./App.css";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
+import { Routes, Route } from "react-router-dom";
+import About from "./pages/About.jsx";
 
 
 // Manage match data, editing, and filtering state
@@ -62,25 +64,37 @@ function App() {
     return match.matchResult === filter;
   });
 
-  return (
-    <main className="app-container">
-      <Header />
+      return (
+        <div className="app-container">
+            <Header />
 
-      <Home
-        matches={matches}
-        filteredMatches={filteredMatches}
-        editingMatch={editingMatch}
-        addMatch={addMatch}
-        updateMatch={updateMatch}
-        cancelEdit={cancelEdit}
-        deleteMatch={deleteMatch}
-        editMatch={editMatch}
-        filter={filter}
-        setFilter={setFilter}
-      />
+            <main>
+                <Routes>
+                    <Route
+                        path="/"
+                        element={
+                            <Home
+                                matches={matches}
+                                filteredMatches={filteredMatches}
+                                editingMatch={editingMatch}
+                                addMatch={addMatch}
+                                updateMatch={updateMatch}
+                                cancelEdit={cancelEdit}
+                                deleteMatch={deleteMatch}
+                                editMatch={editMatch}
+                                filter={filter}
+                                setFilter={setFilter}
+                            />
+                        }
+                    />
 
-      <Footer />
-    </main>
-  );
+                    <Route path="/about" element={<About />} />
+                </Routes>
+            </main>
+
+            <Footer />
+        </div>
+    );
 }
+
 export default App;
