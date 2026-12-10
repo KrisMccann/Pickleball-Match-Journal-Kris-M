@@ -77,3 +77,29 @@
         padding: 8px 12px;
     }
 }
+
+
+
+/* Match card entrance animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.match-card {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Respect reduced motion accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+    .match-card {
+        animation: none;
+    }
+}
