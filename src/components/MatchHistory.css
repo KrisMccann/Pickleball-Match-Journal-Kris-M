@@ -64,3 +64,16 @@
 .cancel-button:hover {
     background-color: #374151;
 }
+
+
+/* Responsive match cards */
+@media (max-width: 600px) {
+    .match-card {
+        padding: 16px;
+        overflow-wrap: break-word;
+    }
+
+    .match-card button {
+        padding: 8px 12px;
+    }
+}

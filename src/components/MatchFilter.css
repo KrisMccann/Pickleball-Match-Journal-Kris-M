@@ -29,3 +29,15 @@
 .match-filter select:hover {
     border-color: #164e36;
 }
+
+/* Responsive filter layout */
+@media (max-width: 600px) {
+    .match-filter label {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .match-filter select {
+        width: 100%;
+    }
+}

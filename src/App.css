@@ -15,3 +15,21 @@
 .app-container section {
     margin-bottom: 24px;
 }
+
+/* Responsive application layout */
+@media (max-width: 1024px) {
+    .app-container {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .app-container {
+        padding: 16px;
+    }
+
+    .app-container h1 {
+        margin-bottom: 20px;
+        overflow-wrap: break-word;
+    }
+}

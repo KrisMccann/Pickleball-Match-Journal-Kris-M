@@ -62,3 +62,19 @@
     color: #b91c1c;
     font-weight: bold;
 }
+
+
+
+
+/* Responsive form layout */
+@media (max-width: 600px) {
+    .match-form {
+        padding: 16px;
+    }
+
+    .match-form input,
+    .match-form select {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
