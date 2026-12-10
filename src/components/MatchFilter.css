@@ -1,0 +1,31 @@
+/* Match filter container */
+.match-filter {
+    background-color: white;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+/* Filter label and layout */
+.match-filter label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+    flex-wrap: wrap;
+}
+
+/* Filter dropdown */
+.match-filter select {
+    padding: 8px 12px;
+    border: 1px solid #9ca3af;
+    border-radius: 6px;
+    background-color: white;
+    color: #1f2937;
+    cursor: pointer;
+}
+
+.match-filter select:hover {
+    border-color: #164e36;
+}

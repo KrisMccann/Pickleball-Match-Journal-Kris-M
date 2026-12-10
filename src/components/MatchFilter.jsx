@@ -1,6 +1,8 @@
+import "./MatchFilter.css";
+
 function MatchFilter({ filter, setFilter }) {
     return (
-        <div>
+        <div className="match-filter">
             <label>
                 Filter Matches:
                 <select
