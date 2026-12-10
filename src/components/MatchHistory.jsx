@@ -1,8 +1,9 @@
 import MatchCard from "./MatchCard.jsx";
+import "./MatchHistory.css";
 
 function MatchHistory({ matches, deleteMatch, editMatch }) {
     return (
-        <section>
+        <section className="match-history">
             <h2>Match History</h2>
 
             {matches.length === 0 ? (
