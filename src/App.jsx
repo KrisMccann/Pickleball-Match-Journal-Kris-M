@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import mockMatches from "./data/mockMatches.js";
 import "./App.css";
 import Header from "./components/Header.jsx";
@@ -11,10 +11,19 @@ import About from "./pages/About.jsx";
 // Manage match data, editing, and filtering state
 
 function App() {
-  const [matches, setMatches] = useState(mockMatches);
+  // Load saved matches or use the original mock data
+  const [matches, setMatches] = useState(() => {
+    const savedMatches = localStorage.getItem("pickleballMatches");
+
+    return savedMatches ? JSON.parse(savedMatches) : mockMatches;
+  });
   const [editingMatch, setEditingMatch] = useState(null);
   const [filter, setFilter] = useState("All");
 
+  // Save matches whenever the match history changes
+  useEffect(() => {
+    localStorage.setItem("pickleballMatches", JSON.stringify(matches));
+  }, [matches]);
 
   // Add a new match to the journal
 
@@ -64,37 +73,37 @@ function App() {
     return match.matchResult === filter;
   });
 
-      return (
-        <div className="app-container">
-            <Header />
+  return (
+    <div className="app-container">
+      <Header />
 
-            <main>
-                <Routes>
-                    <Route
-                        path="/"
-                        element={
-                            <Home
-                                matches={matches}
-                                filteredMatches={filteredMatches}
-                                editingMatch={editingMatch}
-                                addMatch={addMatch}
-                                updateMatch={updateMatch}
-                                cancelEdit={cancelEdit}
-                                deleteMatch={deleteMatch}
-                                editMatch={editMatch}
-                                filter={filter}
-                                setFilter={setFilter}
-                            />
-                        }
-                    />
+      <main>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Home
+                matches={matches}
+                filteredMatches={filteredMatches}
+                editingMatch={editingMatch}
+                addMatch={addMatch}
+                updateMatch={updateMatch}
+                cancelEdit={cancelEdit}
+                deleteMatch={deleteMatch}
+                editMatch={editMatch}
+                filter={filter}
+                setFilter={setFilter}
+              />
+            }
+          />
 
-                    <Route path="/about" element={<About />} />
-                </Routes>
-            </main>
+          <Route path="/about" element={<About />} />
+        </Routes>
+      </main>
 
-            <Footer />
-        </div>
-    );
+      <Footer />
+    </div>
+  );
 }
 
 export default App;
