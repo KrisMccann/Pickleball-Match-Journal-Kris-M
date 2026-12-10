@@ -1,8 +1,9 @@
 import { NavLink } from "react-router-dom";
+import "./Header.css";
 
 function Header() {
     return (
-        <header>
+        <header className="site-header">
             <h1>Pickleball Match Journal</h1>
 
             <nav>
