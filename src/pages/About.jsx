@@ -1,7 +1,15 @@
+import pickleballImage from "../assets/pickleball.jpg";
+import "./About.css";
+
 function About() {
     return (
         <section className="about-page">
             <h2>About Pickleball Match Journal</h2>
+            <img
+                src={pickleballImage}
+                alt="Outdoor pickleball courts with a net"
+                className="about-image"
+            />
 
             <p>
                 Pickleball Match Journal is an application designed
