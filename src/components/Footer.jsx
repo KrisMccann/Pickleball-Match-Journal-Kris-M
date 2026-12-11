@@ -1,6 +1,8 @@
+import "./Footer.css";
+
 function Footer() {
     return (
-        <footer>
+        <footer className="site-footer">
             <p>Pickleball Match Journal</p>
             <p>Track your matches and monitor your progress.</p>
         </footer>
