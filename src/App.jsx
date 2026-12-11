@@ -11,19 +11,36 @@ import About from "./pages/About.jsx";
 // Manage match data, editing, and filtering state
 
 function App() {
-  // Load saved matches or use the original mock data
-  const [matches, setMatches] = useState(() => {
-    const savedMatches = localStorage.getItem("pickleballMatches");
+  // Load saved matches or use mock data
+const [matches, setMatches] = useState(() => {
+    try {
+        const savedMatches = localStorage.getItem("pickleballMatches");
 
-    return savedMatches ? JSON.parse(savedMatches) : mockMatches;
-  });
+        if (savedMatches) {
+            const parsedMatches = JSON.parse(savedMatches);
+
+            if (Array.isArray(parsedMatches)) {
+                return parsedMatches;
+            }
+        }
+    } catch (error) {
+        console.error("Unable to load saved matches:", error);
+    }
+
+    return mockMatches;
+});
   const [editingMatch, setEditingMatch] = useState(null);
   const [filter, setFilter] = useState("All");
 
   // Save matches whenever the match history changes
-  useEffect(() => {
-    localStorage.setItem("pickleballMatches", JSON.stringify(matches));
-  }, [matches]);
+// Save matches whenever the match history changes
+useEffect(() => {
+    try {
+        localStorage.setItem("pickleballMatches", JSON.stringify(matches));
+    } catch (error) {
+        console.error("Unable to save matches:", error);
+    }
+}, [matches]);
 
   // Add a new match to the journal
 
@@ -98,6 +115,7 @@ function App() {
           />
 
           <Route path="/about" element={<About />} />
+          <Route path="*" element={<h2>Page Not Found</h2>} />
         </Routes>
       </main>
 
