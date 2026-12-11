@@ -1,16 +1,60 @@
-# React + Vite
+# Pickleball Match Journal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Description
 
-Currently, two official plugins are available:
+Pickleball Match Journal is a web application that allows users to record their pickleball matches, review their match history, and track their overall performance.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This application was created as my LaunchCode Unit 1 Final Project.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Add new pickleball matches.
+- Record opponent names and match scores.
+- Record wins and losses.
+- View match history.
+- Edit previously recorded matches.
+- Delete matches with confirmation.
+- Filter matches by wins and losses.
+- View total matches, wins, and losses.
+- Save match history using localStorage.
+- Navigate between the Home and About pages.
+- View the application on desktop, tablet, and mobile devices.
 
-## Expanding the ESLint configuration
+## Technologies Used
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- JavaScript
+- React
+- HTML
+- CSS
+- React Router
+- Vite
+- Git and GitHub
+
+## How to Run the Application
+
+1. Clone the repository.
+2. Open the project in Visual Studio Code.
+3. Run `npm install` to install dependencies.
+4. Run `npm run dev` to start the application.
+5. Open the local URL displayed in the terminal.
+
+## Testing
+
+The application was manually tested for:
+
+- Adding, editing, and deleting matches.
+- Form validation.
+- Filtering match history.
+- Updating match statistics.
+- Navigation between pages.
+- Saving data after refreshing the browser.
+- Responsive design.
+- Edge cases and error handling.
+
+ESLint and the production build were also tested successfully.
+
+## Author
+
+Kristopher McCann
+
+LaunchCode Unit 1 Final Project
