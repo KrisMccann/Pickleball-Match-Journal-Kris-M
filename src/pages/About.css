@@ -7,3 +7,31 @@
     border-radius: 10px;
     margin: 20px auto;
 }
+
+/* About page layout */
+.about-page {
+    background-color: white;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 24px;
+}
+
+.about-page h2 {
+    text-align: center;
+}
+
+.about-page h3 {
+    color: #164e36;
+    margin-top: 24px;
+}
+
+.about-page li {
+    margin-bottom: 8px;
+}
+
+/* Mobile About page */
+@media (max-width: 600px) {
+    .about-page {
+        padding: 16px;
+    }
+}

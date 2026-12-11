@@ -2,6 +2,7 @@ import MatchForm from "../components/MatchForm.jsx";
 import MatchStats from "../components/MatchStats.jsx";
 import MatchFilter from "../components/MatchFilter.jsx";
 import MatchHistory from "../components/MatchHistory.jsx";
+import "./Home.css";
 
 function Home({
     matches,
@@ -17,7 +18,7 @@ function Home({
 }) {
     return (
         <>
-            <section>
+            <section className="home-intro">
                 <h2>Welcome to Pickleball Match Journal</h2>
                 <p>
                     Record your pickleball matches, review your results,
