@@ -1,0 +1,47 @@
+/* Header layout */
+.site-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Navigation layout */
+.site-header nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Navigation links */
+.site-header nav a {
+    color: #164e36;
+    background-color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 24px;
+    border: 1px solid #164e36;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+/* Navigation hover effect */
+.site-header nav a:hover {
+    background-color: #e5e7eb;
+}
+
+/* Highlight the current page */
+.site-header nav a.active {
+    background-color: #164e36;
+    color: white;
+}
+
+/* Mobile navigation */
+@media (max-width: 480px) {
+    .site-header nav {
+        gap: 10px;
+    }
+
+    .site-header nav a {
+        padding: 8px 18px;
+    }
+}

@@ -1,0 +1,19 @@
+/* Home page introduction */
+.home-intro {
+    background-color: white;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.home-intro p {
+    margin-bottom: 0;
+}
+
+/* Mobile introduction */
+@media (max-width: 600px) {
+    .home-intro {
+        padding: 16px;
+    }
+}

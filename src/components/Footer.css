@@ -1,0 +1,19 @@
+/* Footer layout and styling */
+.site-footer {
+    text-align: center;
+    border-top: 1px solid #d1d5db;
+    margin-top: 30px;
+    padding: 20px;
+    color: #4b5563;
+}
+
+/* Footer text spacing */
+.site-footer p {
+    margin: 5px 0;
+}
+
+/* Footer title */
+.site-footer p:first-child {
+    font-weight: bold;
+    color: #164e36;
+}
