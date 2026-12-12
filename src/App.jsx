@@ -33,7 +33,6 @@ const [matches, setMatches] = useState(() => {
   const [filter, setFilter] = useState("All");
 
   // Save matches whenever the match history changes
-// Save matches whenever the match history changes
 useEffect(() => {
     try {
         localStorage.setItem("pickleballMatches", JSON.stringify(matches));
